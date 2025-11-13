@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صفحة اتصل بنا - Talc Model Management</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+   <style> 
+/*================================================
+          🌟 لوحة الألوان والحركة (Minimalist Luxury) 🌟
+          ================================================*/
+:root {
+    --color-primary: #C3B299; /* Pale Gold / Tan - ذهبي باهت للتمييز */
+    --color-dark: #1a1a1a; /* Charcoal Black - أسود فحمي */
+    --color-off-white: #f7f4ed; /* Warm Ivory - عاجي دافئ */
+    --font-serif: 'Playfair Display', serif; 
+    --font-sans: 'Montserrat', sans-serif; 
+    --transition-speed: 0.4s;
+    --border-radius: 3px;
+}
+
+/* ------------------------------------- */
+/* إعادة تعيين الأنماط الأساسية */
+/* ------------------------------------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    /* إخفاء شريط التمرير الافتراضي */
+    scrollbar-width: none; 
+}
+*::-webkit-scrollbar {
+    display: none;
+}
+
+body {
+    font-family: var(--font-sans);
+    color: var(--color-dark);
+    text-align: center;
+    line-height: 1.6;
+    background-color: var(--color-off-white);
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ------------------------------------- */
+/* القسم العلوي (Hero/Visual Section) */
+/* ------------------------------------- */
+.hero-section {
+    position: relative;
+    /* ارتفاع ثابت على سطح المكتب، وأكثر ديناميكية على الجوال */
+    height: 90vh; 
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* توسيط المحتوى عمودياً */
+    align-items: center;
+    padding-top: 50px; 
+    
+    /* 1. استخدام صورة Studio احترافية (Placeholder) */
+    background-image: url("imagemodels1.jpg"); /* استخدام صورة من المرفقات */
+    background-repeat: no-repeat;
+    background-position: center 30%; /* تركيز الصورة قليلاً للأعلى */
+    background-size: cover;
+    background-attachment: fixed; /* Parallax Effect */
+
+    background-color: var(--color-dark);
+    color: var(--color-off-white);
+    overflow: hidden; 
+}
+
+/* طبقة التعتيم الفاخرة */
+.hero-section::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* لون داكن أعمق مع شفافية متوسطة */
+    background-color: rgba(0, 0, 0, 0.6); 
+    z-index: 1; 
+}
+
+/* ------------------------------------- */
+/* العنوان الرئيسي و النموذج */
+/* ------------------------------------- */
+.main-title {
+    font-family: var(--font-serif);
+    font-size: clamp(2.5em, 5vw, 4.5em); /* خط كبير متجاوب */
+    color: var(--color-off-white);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    z-index: 3; 
+    letter-spacing: 10px; /* تباعد كبير للحروف */
+    text-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+    /* حركة ظهور ناعمة */
+    opacity: 0;
+    animation: fadeInSlideDown 1s ease-out forwards;
+}
+
+@keyframes fadeInSlideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* حاوية نموذج الاتصال - تصميم داكن وأنيق */
+.contact-form-container {
+    position: relative; /* أصبح جزءاً من تدفق الـ hero */
+    max-width: 500px; /* توسيع النموذج قليلاً */
+    width: 90%;
+    padding: 35px;
+    border-radius: var(--border-radius);
+    background-color: var(--color-dark); /* خلفية داكنة جداً للتباين */
+    color: var(--color-off-white);
+    z-index: 3;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+
+    /* حركة ظهور ناعمة ومتأخرة */
+    opacity: 0;
+    animation: fadeInSlideUp 1s ease-out forwards;
+    animation-delay: 0.3s;
+    margin-top: 40px;
+}
+
+@keyframes fadeInSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* حقول الإدخال */
+.contact-form input,
+.contact-form textarea {
+    padding: 15px 18px;
+    border: 1px solid var(--color-primary); /* حدود رفيعة ذهبية */
+    border-radius: var(--border-radius);
+    background-color: var(--color-dark); /* خلفية الحقل داكنة */
+    font-family: var(--font-sans);
+    color: var(--color-off-white);
+    font-size: 1em;
+    text-transform: none; /* إزالة الـ uppercase من مدخلات المستخدم */
+    transition: border-color var(--transition-speed);
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: none;
+    border-color: var(--color-off-white); /* حدود بيضاء عند التركيز */
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+    color: var(--color-primary); /* لون ذهبي باهت للـ Placeholder */
+    opacity: 0.8; 
+    font-weight: 300;
+    text-transform: uppercase;
+    font-size: 0.9em;
+}
+
+.contact-form textarea {
+    resize: vertical; /* السماح بالتغيير العمودي فقط */
+    min-height: 120px;
+}
+
+/* زر الإرسال */
+.contact-form button {
+    padding: 18px 20px;
+    background-color: var(--color-primary); /* اللون الذهبي */
+    color: var(--color-dark); /* نص داكن */
+    border: none;
+    border-radius: var(--border-radius);
+    font-family: var(--font-sans);
+    font-weight: 700; /* وزن أثقل */
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: background-color var(--transition-speed), transform var(--transition-speed);
+}
+.contact-form button:hover {
+    background-color: #a89a88; /* ذهبي أغمق قليلاً عند التفاعل */
+    transform: translateY(-2px); /* تأثير رفع خفيف */
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* ------------------------------------- */
+/* القسم السفلي (Contact Info Section) */
+/* ------------------------------------- */
+.info-section {
+    padding: 80px 20px; /* زيادة البادينغ */
+    background-color: var(--color-off-white);
+    color: var(--color-dark);
+    /* حركة ظهور ناعمة متأخرة */
+    opacity: 0;
+    animation: fadeInSlideUp 1s ease-out forwards;
+    animation-delay: 0.6s;
+}
+.tagline {
+    font-family: var(--font-serif);
+    font-size: 1.8em;
+    margin-bottom: 50px;
+    letter-spacing: 1px;
+    color: var(--color-dark);
+    font-weight: 400;
+}
+.separator {
+    width: 60px; /* شريط فاصل أقصر وأنيق */
+    height: 2px;
+    background-color: var(--color-primary); /* اللون الذهبي */
+    margin: 15px auto 40px;
+    opacity: 1;
+}
+.contact-details-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 40px;
+    text-align: left;
+}
+.contact-item {
+    padding: 20px;
+    /* إزالة الخلفية لتصميم أبسط */
+}
+.contact-details p {
+    font-family: var(--font-sans);
+    font-size: 0.9em;
+    margin: 10px 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start; /* محاذاة لليسار */
+    padding-left: 20px;
+}
+.contact-details i {
+    color: var(--color-primary);
+    margin-inline-end: 15px; 
+    width: 20px; 
+    text-align: center;
+    font-size: 1.2em;
+}
+
+/* ------------------------------------- */
+/* أنماط الشريط السفلي (FOOTER-NAV) - إزالة الثبات وتعديل المظهر */
+/* ------------------------------------- */
+.footer-nav {
+    position: relative; /* إزالة التثبيت */
+    bottom: initial;
+    background-color: var(--color-dark); /* شريط سفلي داكن */
+    box-shadow: none; 
+    padding: 25px 0;
+    text-align: center;
+}
+
+.footer-nav .nav-link {
+    font-family: var(--font-sans);
+    font-weight: 500;
+    font-size: 0.85em;
+    color: var(--color-primary); /* لون ذهبي للنص */
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin: 0 15px;
+    display: inline-block;
+    transition: color var(--transition-speed), letter-spacing var(--transition-speed);
+}
+
+.footer-nav .nav-link:hover {
+    color: var(--color-off-white); /* لون عاجي عند المرور */
+    transform: none; 
+    letter-spacing: 2.5px; /* تباعد أكبر للأحرف */
+    text-shadow: none;
+}
+
+/* ------------------------------------- */
+/* استجابة التصميم للأجهزة الأصغر */
+/* ------------------------------------- */
+@media (max-width: 600px) {
+    .hero-section {
+        height: 80vh; 
+    }
+    .main-title {
+        letter-spacing: 5px;
+    }
+    .contact-form-container {
+        padding: 25px;
+        margin-top: 20px;
+    }
+    .info-section {
+        padding: 50px 20px;
+    }
+    .tagline {
+        font-size: 1.4em;
+        margin-top: 30px;
+    }
+    .contact-details-grid {
+        grid-template-columns: 1fr;
+    }
+    .contact-details p {
+        justify-content: center; /* توسيط العناصر في الجوال */
+        padding-left: 0;
+    }
+    .footer-nav .nav-link {
+        display: block;
+        margin: 10px 0;
+    }
+}
+</style>
+</head>
+<body>
+
+    <header class="hero-section">
+        <h1 class="main-title">CONTACT US</h1>
+
+        <div class="contact-form-container">
+            <form class="contact-form">
+                <input type="text" placeholder="NAME" required>
+                <input type="email" placeholder="EMAIL" required>
+                <textarea placeholder="MESSAGE"></textarea>
+                <button type="submit">SEND MESSAGE</button>
+            </form>
+        </div>
+    </header>
+
+    <main class="info-section">
+        <p class="tagline">LET'S CREATE SOMETHING EXCEPTIONAL</p>
+        <div class="separator"></div>
+        <p class="section-title">OFFICIAL CONTACT</p>
+
+        <div class="contact-details">
+            <p><i class="fas fa-map-marker-alt"></i> ADDRESS: 2xxxx, United Emirates, Dubai</p>
+            <p><i class="fas fa-phone-alt"></i> PHONE: +971 50 123 4567</p>
+            <p><i class="fas fa-envelope"></i> EMAIL: contact@ing-agency.com</p>
+        </div>
+        <footer class="footer-nav">
+            
+            <a href="models.html" class="nav-link">BACK TO ALL MODELS</a>
+        </footer>
+    </main>
+
+</body>
+</html>

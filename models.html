@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Faces of Global Fashion - ING. Agency</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+   <style>
+ /*================================================
+          🌟 لوحة الألوان والحركة (Dramatic Monochrome) 🌟
+          ================================================*/
+:root {
+    --primary-black: #111111; /* أسود أكثر عمقاً */
+    --primary-white: #ffffff;
+    --text-dark: #222222;
+    --highlight-gold: #ffc730; /* لون التوهج الذهبي */
+    --background-light: #f7f7f7; /* خلفية ناعمة */
+    --transition-speed: 0.5s;
+}
+
+/* مفتاح الحركة: صعود وتلاشي ناعم */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* ------------------------------------- */
+/* 1. BASE STYLES & TYPOGRAPHY */
+/* ------------------------------------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: var(--text-dark);
+    background-color: var(--background-light);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.page-container {
+    width: 100%;
+    animation: fadeIn 1s ease-out forwards;
+}
+
+a {
+    text-decoration: none;
+    color: var(--primary-white);
+    transition: all var(--transition-speed);
+}
+
+/* ------------------------------------- */
+/* 2. HEADER / NAVBAR */
+/* ------------------------------------- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--primary-black);
+    padding: 15px 5%;
+    height: 80px; /* ارتفاع أكبر قليلاً */
+    width: 100%;
+    position: sticky; /* تثبيت الشريط العلوي */
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.logo {
+    color: var(--primary-white);
+    font-size: 1.3em; /* تكبير الشعار */
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.nav-links a {
+    margin-left: 30px;
+    font-size: 0.9em;
+    font-weight: 500;
+    letter-spacing: 1px;
+    opacity: 0.9;
+    position: relative;
+    padding-bottom: 5px;
+}
+/* تأثير خط سفلي متوهج */
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: 0;
+    left: 0;
+    background-color: var(--highlight-gold);
+    box-shadow: 0 0 5px var(--highlight-gold);
+    transition: width var(--transition-speed);
+}
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+.nav-links a:hover {
+    color: var(--highlight-gold);
+    opacity: 1;
+}
+
+.book-now-btn {
+    background-color: var(--highlight-gold);
+    color: var(--primary-black);
+    padding: 10px 25px; /* تكبير الزر */
+    font-weight: 700;
+    margin-left: 50px;
+    border: 2px solid var(--highlight-gold);
+}
+
+.book-now-btn:hover {
+    background-color: var(--primary-black);
+    color: var(--highlight-gold);
+    box-shadow: 0 0 15px var(--highlight-gold); /* تأثير توهج عند التفاعل */
+    transform: translateY(-2px);
+}
+
+/* ------------------------------------- */
+/* 3. MAIN CONTENT LAYOUT */
+/* ------------------------------------- */
+.content-section {
+    padding: 80px 5%; /* زيادة البادينغ العلوي والسفلي */
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.main-title {
+    font-size: clamp(2.5em, 5vw, 3.5em); /* تكبير العنوان الرئيسي */
+    font-weight: 300;
+    letter-spacing: 10px; /* زيادة التباعد */
+    text-align: center; /* توسيط العنوان */
+    margin-bottom: 60px;
+    color: var(--text-dark);
+    text-transform: uppercase;
+    position: relative;
+}
+/* خط فاصل أسفل العنوان */
+.main-title::after {
+    content: '';
+    position: absolute;
+    bottom: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 3px;
+    background-color: var(--highlight-gold);
+}
+
+/* ------------------------------------- */
+/* 4. MODELS GRID */
+/* ------------------------------------- */
+.models-grid {
+    flex-grow: 1;
+    display: grid;
+    /* 5 أعمدة كقاعدة، وهو عدد ممتاز لصفحات البورتفوليو الكبيرة */
+    grid-template-columns: repeat(5, 1fr);
+    gap: 30px; /* زيادة المسافات بين الصور */
+    padding-bottom: 50px;
+    width: 100%;
+}
+
+.model-card {
+    display: block;
+    position: relative;
+    overflow: hidden;
+    line-height: 0;
+    cursor: pointer;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.1); /* حد خفيف جداً */
+}
+
+/* تأثير التفاعل الأكثر جمالاً: التلوين والتراكب */
+.model-card:hover .model-img {
+    filter: grayscale(0%) brightness(1); /* تحويل إلى الألوان الكاملة */
+    transform: scale(1.05); /* تكبير طفيف */
+}
+
+.model-img {
+    width: 100%;
+    height: 350px; /* ارتفاع موحد لجمالية الشبكة */
+    display: block;
+    filter: grayscale(100%); /* افتراضياً أبيض وأسود */
+    transition: all var(--transition-speed) ease-in-out;
+    object-fit: cover;
+}
+
+/* تأثير التراكب المائل (Skewed Overlay) */
+.model-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    color: var(--primary-white);
+    padding: 15px;
+    opacity: 0;
+    transition: opacity var(--transition-speed);
+    
+    /* مائل قليلاً للخلف لإضافة ديناميكية بصرية */
+    transform: skewY(-2deg) translateY(100%);
+    transform-origin: bottom;
+    transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94); /* منحنى حركة سلس */
+    
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start;
+    text-align: left;
+}
+
+.model-card:hover .model-overlay {
+    opacity: 1;
+    transform: skewY(0deg) translateY(0); /* يستقيم ويظهر للأعلى */
+}
+
+.model-name {
+    font-size: 1.2em;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--highlight-gold);
+    margin-bottom: 5px;
+}
+
+.model-specialty {
+    font-size: 0.9em;
+    font-weight: 400;
+    opacity: 0.9;
+    margin-bottom: 10px;
+}
+
+.model-index {
+    font-size: 0.8em;
+    font-weight: 300;
+    opacity: 0.7;
+}
+
+/* ------------------------------------- */
+/* 5. LOAD MORE BUTTON */
+/* ------------------------------------- */
+.load-more-btn {
+    display: block;
+    margin: 50px auto 30px auto; /* زيادة المسافة */
+    padding: 12px 40px;
+    background-color: var(--primary-black);
+    border: 2px solid var(--primary-black);
+    color: var(--primary-white);
+    font-size: 0.9em;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.load-more-btn:hover {
+    background-color: var(--background-light);
+    color: var(--primary-black);
+    border-color: var(--primary-black);
+    transform: scale(1.05);
+}
+
+/* ------------------------------------- */
+/* 6. RESPONSIVENESS */
+/* ------------------------------------- */
+@media (min-width: 1600px) {
+    .models-grid {
+        grid-template-columns: repeat(6, 1fr); /* 6 أعمدة على الشاشات الكبيرة جداً */
+    }
+}
+@media (max-width: 1200px) {
+    .models-grid {
+        grid-template-columns: repeat(4, 1fr); /* 4 أعمدة على شاشات اللابتوب */
+    }
+}
+@media (max-width: 900px) {
+    .content-section {
+        padding: 50px 30px;
+    }
+    .main-title {
+        font-size: 2em;
+        letter-spacing: 5px;
+    }
+    .models-grid {
+        grid-template-columns: repeat(3, 1fr); /* 3 أعمدة */
+        gap: 20px;
+    }
+    .model-img {
+        height: 300px;
+    }
+}
+@media (max-width: 600px) {
+    .navbar {
+        padding: 15px 20px;
+        height: 60px;
+    }
+    .nav-links a:not(.book-now-btn) {
+        display: none; 
+    }
+    .models-grid {
+        grid-template-columns: repeat(2, 1fr); /* عمودان على الموبايل */
+        gap: 10px;
+    }
+    .model-img {
+        height: 200px;
+    }
+    .model-overlay {
+        padding: 10px;
+    }
+    .model-name {
+        font-size: 1em;
+    }
+}
+</style>
+</head>
+<body>
+    <div class="page-container">
+        <header class="navbar">
+            <div class="logo">ING. AGENCY</div>
+            <nav class="nav-links">
+                <a href="models.html">MODELS</a>
+                <a href="about us.html">About Us</a>
+                <a href="CONTACTUS.HTML">CONTACT</a>
+                <a href="book-now.html" class="book-now-btn">BOOK NOW</a>
+            </nav>
+        </header>
+
+        <main class="content-section">
+            <h1 class="main-title">THE FACES OF GLOBAL FASHION</h1>
+
+            <div class="main-layout">
+                
+                <section class="models-grid">
+                    <a href="book this models1.html" class="model-card">
+                        <img src="imagemodels1.jpg" alt="Model 1" class="model-img">
+                        <div class="model-overlay">
+                             <span class="model-index">1</span>
+                        </div>
+                    </a>
+                    <a href="book this models2.html" class="model-card">
+                        <img src="imagemodels2.jpg" alt="Model 2" class="model-img">
+                        <div class="model-overlay">
+                             <span class="model-index">2</span>
+                        </div>
+                    </a>
+                    <a href="book this models3.html" class="model-card featured-highlight">
+                        <img src="imagemodels3.jpg" alt="Model 3" class="model-img">
+                        <div class="model-overlay">
+                             <span class="model-index">3</span>
+                        </div>
+                    </a>
+                    <a href="book this models4.html" class="model-card">
+                        <img src="imagemodels4.jpg" alt="Model 4" class="model-img">
+                        <div class="model-overlay">
+                             <span class="model-index">4</span>
+                        </div>
+                    </a>
+                    
+                    <a href="book this models5.html" class="model-card featured-highlight">
+                        <img src="imagemodels5.jpg" alt="Model 5" class="model-img">
+                         <div class="model-overlay">
+                             <span class="model-index">5</span>
+                        </div>
+                    </a>
+                    <a href="book this models6.html" class="model-card featured-highlight">
+                        <img src="imagemodels6.jpg" alt="Model 6" class="model-img">
+                        <div class="model-overlay">
+                            <span class="model-index">6</span>
+                            <span class="model-name">OLIVER KRISTOVIC</span>
+                            <span class="model-specialty">Editorial / Experimental</span>
+                        </div>
+                    </a>
+                    <a href="book this models7.html" class="model-card featured-highlight">
+                        <img src="imagemodels7.jpg" alt="Model 7" class="model-img">
+                        <div class="model-overlay">
+                             <span class="model-index">7</span>
+                        </div>
+                    </a>
+                    <a href="book this models8.html" class="model-card featured-highlight">
+                        <img src="imagemodels8.jpg" alt="Model 8" class="model-img">
+                        <div class="model-overlay">
+                             <span class="model-index">8</span>
+                        </div>
+                    </a>
+
+                    <a href="book this models9.html" class="model-card">
+                        <img src="imagemodels9.jpg" alt="Model 9" class="model-img">
+                        <div class="model-overlay">
+                             <span class="model-index">9</span>
+                        </div>
+                    </a>
+                    <a href="book this models10.html" class="model-card">
+                        <img src="imagemodels10.jpg" alt="Model 10" class="model-img">
+                        <div class="model-overlay">
+                             <span class="model-index">10</span>
+                        </div>
+                    </a>
+                    <a href="book this models11.html" class="model-card">
+                        <img src="imagemodels11.jpg" alt="Model 11" class="model-img">
+                        <div class="model-overlay">
+                             <span class="model-index">11</span>
+                        </div>
+                    </a>
+                    <a href="book this models12.html" class="model-card">
+                        <img src="imagemodels12.jpg" alt="Model 12" class="model-img">
+                        <div class="model-overlay">
+                             <span class="model-index">12</span>
+                        </div>
+                    </a>
+                    
+                </section>
+                
+            </div>
+            
+            <button class="load-more-btn">LOAD MORE TALENTS</button>
+
+        </main>
+    </div>
+</body>
+</html>

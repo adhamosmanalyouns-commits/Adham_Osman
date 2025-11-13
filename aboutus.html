@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صفحة من نحن - محاكاة مدمجة</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+   /*================================================
+          🌟 لوحة الألوان والحركة (VARIABLES & ANIMATIONS) 🌟
+          ================================================*/
+:root {
+    --primary-color: #0d1b2a; /* Navy Dark Blue - أساسي */
+    --secondary-color: #ffc300; /* Mustard Gold - للتمييز */
+    --text-dark: #333333;
+    --text-light: #8d99ae; /* Grayish Blue */
+    --background-light: #f5f5f5;
+    --transition-speed: 0.4s;
+}
+
+/* مفتاح الحركة: صعود وتلاشي ناعم */
+@keyframes fadeInSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ------------------ التنسيقات العامة والخطوط ------------------ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Montserrat', sans-serif;
+}
+
+body {
+    background-color: #ffffff;
+    color: var(--text-dark);
+    line-height: 1.6;
+    direction: ltr; 
+    text-align: left;
+    overflow-x: hidden; /* لمنع ظهور شريط التمرير الأفقي بسبب الحركة */
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* ------------------ تطبيق الحركة على الأقسام ------------------ */
+.hero-section {
+    opacity: 0; 
+    animation: fadeInSlideUp 0.8s ease-out forwards;
+}
+
+.features-section {
+    opacity: 0; 
+    animation: fadeInSlideUp 0.8s ease-out forwards;
+    animation-delay: 0.3s;
+}
+
+.footer-cta {
+    opacity: 0; 
+    animation: fadeInSlideUp 0.8s ease-out forwards;
+    animation-delay: 0.6s;
+}
+
+/* ------------------ قسم المقدمة (Hero) ------------------ */
+.hero-section {
+    position: relative;
+    height: 70vh;
+    /* Placeholder: يجب وضع الصورة الحقيقية هنا */
+    background: url('About US.png') no-repeat center center/cover;
+    filter: grayscale(80%); /* تقليل الأبيض والأسود قليلاً */
+    transition: filter 1s; /* حركة عند تحميل الصفحة */
+}
+
+.hero-section:hover {
+    filter: grayscale(0%); /* إزالة الفلتر عند التفاعل */
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4); /* زيادة التعتيم لتحسين وضوح النص */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 30px 5%;
+}
+
+.main-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+    max-width: 1100px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-item {
+    cursor: pointer;
+    position: relative;
+    padding-bottom: 5px;
+    transition: color var(--transition-speed);
+}
+.nav-item::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--secondary-color);
+    transition: width var(--transition-speed);
+}
+.nav-item:hover::after, .nav-item.active::after {
+    width: 100%;
+}
+.nav-item.active {
+    font-weight: 700;
+    color: var(--secondary-color);
+}
+
+.hero-content {
+    color: #fff;
+    max-width: 700px; /* زيادة قليلة للوضوح */
+    margin-bottom: 50px;
+    padding-left: 5%; 
+}
+
+.hero-content h1 {
+    font-size: clamp(2.5rem, 5vw, 4rem); /* تكبير العنوان الرئيسي */
+    font-weight: 700;
+    margin-bottom: 30px;
+    line-height: 1.1;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.btn-story {
+    display: inline-block;
+    padding: 15px 45px;
+    border: 2px solid var(--secondary-color); /* تحديد بلون التمييز */
+    color: var(--secondary-color);
+    text-decoration: none;
+    font-weight: 700;
+    transition: all var(--transition-speed);
+    letter-spacing: 1px;
+}
+
+.btn-story:hover {
+    background-color: var(--secondary-color);
+    color: var(--primary-color);
+    transform: translateY(-3px); /* تأثير صعود خفيف */
+    box-shadow: 0 5px 15px rgba(255, 195, 0, 0.3);
+}
+
+/* ------------------ قسم الميزات (Features) ------------------ */
+.features-section {
+    padding: 100px 0; /* زيادة البادينغ */
+    text-align: center;
+    background-color: var(--background-light); /* خلفية فاتحة */
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+    padding: 0 5%;
+}
+
+.feature-item {
+    padding: 30px 15px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    transition: transform var(--transition-speed), box-shadow var(--transition-speed);
+}
+
+.feature-item:hover {
+    transform: translateY(-10px); /* تأثير 3D خفيف */
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+}
+
+.feature-item .icon {
+    font-size: 45px;
+    color: var(--secondary-color); /* تلوين الأيقونات بالذهبي */
+    margin-bottom: 25px;
+    transition: color var(--transition-speed);
+}
+
+.feature-item h3 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+    color: var(--primary-color); /* تلوين العناوين بالأزرق الداكن */
+}
+
+.feature-item p {
+    font-size: 15px;
+    color: var(--text-light);
+    line-height: 1.6;
+}
+
+/* ------------------ قسم التذييل (Footer CTA) ------------------ */
+.footer-cta {
+    padding: 70px 0 0;
+    text-align: center;
+    background-color: var(--primary-color); /* خلفية داكنة للـ CTA */
+    color: #fff;
+}
+ 
+.footer-cta h4 {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 30px;
+    letter-spacing: 1.5px;
+    color: #fff;
+}
+
+.btn-model {
+    display: inline-block;
+    padding: 18px 50px;
+    border: 2px solid var(--secondary-color);
+    color: var(--primary-color);
+    background-color: var(--secondary-color); /* زر بارز ومُعبَّأ */
+    text-decoration: none;
+    font-weight: 700;
+    margin-bottom: 80px;
+    transition: background-color var(--transition-speed), color var(--transition-speed), transform var(--transition-speed);
+    font-size: 16px;
+    letter-spacing: 1px;
+}
+
+.btn-model:hover {
+    background-color: var(--primary-color);
+    color: var(--secondary-color);
+    border-color: var(--secondary-color);
+    transform: scale(1.05); 
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 30px 5%;
+    font-size: 13px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--text-light);
+}
+
+.social-links a {
+    color: #fff;
+    font-size: 20px;
+    margin-right: 20px;
+    transition: color var(--transition-speed);
+}
+
+.social-links a:hover {
+    color: var(--secondary-color);
+}
+
+.contact-info p {
+    margin: 0;
+    color: var(--text-light);
+    text-align: right;
+}
+
+/* ------------------ استعلامات الوسائط (Media Queries) ------------------ */
+@media (max-width: 768px) {
+    .hero-section {
+        height: 50vh;
+    }
+    
+    .main-nav {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .nav-links {
+        display: none; /* إخفاء في الجوال لتنظيف العرض */
+    }
+    
+    .hero-content {
+        padding-left: 0;
+        text-align: center;
+        max-width: none;
+        margin-bottom: 20px;
+    }
+    
+    .hero-content h1 {
+        font-size: 2.5rem;
+    }
+    
+    .footer-bottom {
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+    
+    .contact-info {
+        text-align: center !important;
+    }
+    
+    .contact-info p {
+        text-align: center;
+    }
+}
+</style>
+</head>
+<body>
+
+    <header class="hero-section">
+        <div class="hero-overlay">
+            <nav class="main-nav">
+                <span class="nav-item active">WHO ARE</span>
+                <div class="nav-links">
+                    <span class="nav-item">Dofbalgs</span>
+                    <span class="nav-item">Lomtmisan Panga</span>
+                </div>
+            </nav>
+
+            <div class="hero-content">
+                <h1>EMPOWERMENT THROUGH TALENT. GLOBAL VISION. BOUTIQUE HEART.</h1>
+                <a href="#" class="btn-story">OUR STORY</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="features-section">
+        <div class="container features-grid">
+
+            <div class="feature-item">
+                <i class="fas fa-cog icon"></i>
+                <h3>INTEGRITY</h3>
+                <p>Lorem ipsum dolor sit ame tsm cone cseter adipiscing elit, sed dusnise ti consedulatione toes d-mgmmme aliilia.</p>
+            </div>
+
+            <div class="feature-item">
+                <i class="fas fa-globe-americas icon"></i>
+                <h3>GLOBAL REACH</h3>
+                <p>Lorem ipsum dolor sit ame tsm cone cseter adipiscing elit, sed dusnise ti consedulatione toes d-mgmmme aliilia.</p>
+            </div>
+
+            <div class="feature-item">
+                <i class="fas fa-hand-paper icon"></i>
+                <h3>EMPOVEMENT</h3>
+                <p>Lorem ipsum dolor sit ame tsm cone cseter adipiscing elit, sed dusnise ti consedulatione toes d-mgmmme aliilia.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer-cta">
+        <div class="container">
+            <h4>READY TO COLLABORATE?</h4>
+            <a href="models.html" class="btn-model">BOOK A MODEL</a>
+
+            <div class="footer-bottom">
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+                <div class="contact-info">
+                    <p>Lorem m-dolor sit tsm</p>
+                    <p>yrssitagazrmsje@nclndeel.com</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
